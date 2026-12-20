@@ -1,12 +1,14 @@
 # mcp-for-android — 把你的安卓手机变成 MCP 能力提供方
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 [English](README.md) | **简体中文**
 
 > **AI 辅助项目**：本代码库由 AI 编码代理（Hermes Agent + OpenAI Codex）参与开发。手机侧网关引擎、adb 协议客户端与 MCP 桥由 AI 协助编写，并在真机上端到端验证过。
 
 用任意 MCP 客户端（Claude、Hermes、自建代理）控制安卓手机：启动应用、点击/输入/滑动、截屏、读通知、跑 shell 命令、**用 TTS 说话**，还能**在手机本地跑定时脚本**（离线可用，像一台迷你网关）。
 
-> **版本** `0.2.2` · [发布页](https://github.com/cv588888888888888888888ju/mcp-for-android/releases) · MIT 许可
+> **版本** `0.2.2` · [发布页](https://github.com/cv588888888888888888888ju/mcp-for-android/releases) · MITNC-1.0（本项目原创）/ MIT（上游原型）
 
 ## 架构
 
@@ -220,9 +222,9 @@ docs/                 ARCHITECTURE.md、INTERFACE.md、OPERATIONS.md、CHANNELS.
 
 ## 许可
 
-本仓库以 **MIT** 许可发布（见 [LICENSE](LICENSE)）。
-`AiAgentForAndroid/` 及其服务端原型来自 [lmee/mcp_for_android](https://github.com/lmee/mcp_for_android)，该仓库 README 声明 MIT（但仓库内没有 LICENSE 文件）——来源与第三方依赖详见 [NOTICE](NOTICE)。
+本仓库的原创与修改部分以 **MIT + NO CLAUDE License (MITNC-1.0)** 许可发布（见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE) 第 2 节）。
+`AiAgentForAndroid/` 及其服务端原型来自 [lmee/mcp_for_android](https://github.com/lmee/mcp_for_android)，仍保留其声明的 **MIT** 许可（原文附于 [LICENSE](LICENSE)）——来源与第三方依赖详见 [NOTICE](NOTICE)。
 
-**`full` 版 APK 额外打包了隧道二进制**：`libwgtcp.so`（本项目原创，MIT）与 `libwgproxy.so`（由 [wireproxy](https://github.com/windtf/wireproxy) v1.1.3 构建，**ISC** 许可，Copyright (c) 2026 Tsz Fung Wong）。ISC 要求随二进制保留版权与许可声明，因此 full APK 内带 `assets/THIRD_PARTY_LICENSES.txt`（wireproxy 及其 14 个 Go 依赖的许可全文）。仓库本身不含 `.so`，只有 Release 的 full 产物带；lite 版不含任何隧道二进制。
+**`full` 版 APK 额外打包了隧道二进制**：`libwgtcp.so`（本项目原创，MITNC-1.0）与 `libwgproxy.so`（由 [wireproxy](https://github.com/windtf/wireproxy) v1.1.3 构建，**ISC** 许可，Copyright (c) 2026 Tsz Fung Wong）。ISC 要求随二进制保留版权与许可声明，因此 full APK 内带 `assets/THIRD_PARTY_LICENSES.txt`（wireproxy 及其 14 个 Go 依赖的许可全文）。仓库本身不含 `.so`，只有 Release 的 full 产物带；lite 版不含任何隧道二进制。
 
 *原始原型：[lmee/mcp_for_android](https://github.com/lmee/mcp_for_android)。本项目在其之上增加了 TLS/令牌安全、MCP 桥、手机侧网关引擎、用户态隧道集成与远程控制能力。*

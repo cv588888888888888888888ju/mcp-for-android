@@ -1,12 +1,14 @@
 # mcp-for-android — Turn Your Android Phone into an MCP Capability Provider
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 **English** | [简体中文](README.zh-CN.md)
 
 > **AI-assisted project**: This codebase was developed with AI coding agents (Hermes Agent + OpenAI Codex). The phone-side gateway engine, adb protocol client, and MCP bridge were co-authored with AI assistance and verified end-to-end on real devices.
 
 Control your Android phone from any MCP client (Claude, Hermes, custom agents) — launch apps, tap/type/swipe, take screenshots, read notifications, run shell commands, **speak via TTS**, and run **scheduled scripts on the phone itself** (works offline, like a mini-gateway).
 
-> **Version** `0.2.2` · [Releases](https://github.com/cv588888888888888888888ju/mcp-for-android/releases) · MIT licensed
+> **Version** `0.2.2` · [Releases](https://github.com/cv588888888888888888888ju/mcp-for-android/releases) · MITNC-1.0 (project contributions) / MIT (upstream)
 
 ## Architecture
 
@@ -220,9 +222,9 @@ docs/                 ARCHITECTURE.md, INTERFACE.md, OPERATIONS.md, CHANNELS.md,
 
 ## License
 
-Released under the **MIT** license (see [LICENSE](LICENSE)).
-`AiAgentForAndroid/` and its server-side prototype come from [lmee/mcp_for_android](https://github.com/lmee/mcp_for_android), whose README declares MIT (the repository itself ships no LICENSE file) — see [NOTICE](NOTICE) for provenance and third-party dependencies.
+Original contributions and modifications in this repository are released under the **MIT + NO CLAUDE License (MITNC-1.0)** (see [LICENSE](LICENSE) and [NOTICE](NOTICE) section 2).
+`AiAgentForAndroid/` and its server-side prototype come from [lmee/mcp_for_android](https://github.com/lmee/mcp_for_android), which remain under their declared **MIT** license (reproduced in [LICENSE](LICENSE)) — see [NOTICE](NOTICE) for provenance and third-party dependencies.
 
-**The `full` APK additionally bundles the tunnel binaries**: `libwgtcp.so` (original to this project, MIT) and `libwgproxy.so` (built from [wireproxy](https://github.com/windtf/wireproxy) v1.1.3, **ISC** license, Copyright (c) 2026 Tsz Fung Wong). ISC requires the copyright and license notice to be retained with the binary, so the full APK ships `assets/THIRD_PARTY_LICENSES.txt` (the full text of the wireproxy license and its 14 Go dependencies). The repository itself contains no `.so` files — only the `full` release asset does; the `lite` variant ships no tunnel binaries.
+**The `full` APK additionally bundles the tunnel binaries**: `libwgtcp.so` (original to this project, MITNC-1.0) and `libwgproxy.so` (built from [wireproxy](https://github.com/windtf/wireproxy) v1.1.3, **ISC** license, Copyright (c) 2026 Tsz Fung Wong). ISC requires the copyright and license notice to be retained with the binary, so the full APK ships `assets/THIRD_PARTY_LICENSES.txt` (the full text of the wireproxy license and its 14 Go dependencies). The repository itself contains no `.so` files — only the `full` release asset does; the `lite` variant ships no tunnel binaries.
 
 *Original prototype: [lmee/mcp_for_android](https://github.com/lmee/mcp_for_android). This project adds TLS/token security, the MCP bridge, the phone-side gateway engine, user-space tunnel integration, and remote-control capabilities.*
